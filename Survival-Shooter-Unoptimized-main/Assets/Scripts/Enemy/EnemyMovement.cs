@@ -4,17 +4,30 @@ using UnityEngine.AI;
 
 public class EnemyMovement : MonoBehaviour
 {
-    void Update ()
-    {
-        Transform player = FindObjectOfType<PlayerMovement>().transform;
+    Transform player;
+    PlayerHealth playerHealth;
+    EnemyHealth enemyHealth;
+    NavMeshAgent agent;
 
-        if (GetComponent<EnemyHealth>().currentHealth > 0 && player.GetComponent<PlayerHealth>().currentHealth > 0)
+    private void Awake()
+    {
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+
+        player = playerObject.transform;
+        playerHealth = playerObject.GetComponent<PlayerHealth>();
+        enemyHealth = GetComponent<EnemyHealth>();
+        agent = GetComponent<NavMeshAgent>();
+    }
+    void FixedUpdate ()
+    {
+
+        if (enemyHealth.currentHealth > 0 && playerHealth.currentHealth > 0)
         {
-            GetComponent<NavMeshAgent>().SetDestination (player.position);
+            agent.SetDestination(player.position);
         }
         else
         {
-            GetComponent<NavMeshAgent>().enabled = false;
+            agent.enabled = false;
         }
     }
 }

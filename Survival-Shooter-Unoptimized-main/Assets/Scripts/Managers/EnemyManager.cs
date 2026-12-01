@@ -3,31 +3,26 @@
 public class EnemyManager : MonoBehaviour
 {
     public PlayerHealth playerHealth;
-    public GameObject enemy;
+    public EnemyPool enemyPool;
     public float spawnTime = 3f;
     public Transform[] spawnPoints;
 
 
-    void Start ()
+    void Start()
     {
         InvokeRepeating ("Spawn", spawnTime, spawnTime);
     }
 
-    void Update()
-    {
-
-    }
 
 
-    void Spawn ()
+    void Spawn()
     {
         if(playerHealth.currentHealth <= 0f)
         {
             return;
         }
 
-        int spawnPointIndex = Random.Range (0, spawnPoints.Length);
-
-        Instantiate (enemy, spawnPoints[spawnPointIndex].position, spawnPoints[spawnPointIndex].rotation);
+        Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        enemyPool.Spawn(point.position, point.rotation);
     }
 }

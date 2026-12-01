@@ -3,8 +3,6 @@ using System.Collections;
 
 public class EnemyAttack : MonoBehaviour
 {
-    public float timeBetweenAttacks = 0.5f;
-    public int attackDamage = 10;
 
 
     Animator anim;
@@ -14,7 +12,11 @@ public class EnemyAttack : MonoBehaviour
     bool playerInRange;
     float timer;
 
-
+    private void OnEnable()
+    {
+        timer = 0f;
+        playerInRange = false;
+    }
     void Awake ()
     {
         player = GameObject.FindGameObjectWithTag ("Player");
@@ -46,7 +48,7 @@ public class EnemyAttack : MonoBehaviour
     {
         timer += Time.deltaTime;
 
-        if(timer >= timeBetweenAttacks && playerInRange && enemyHealth.currentHealth > 0)
+        if(timer >= enemyHealth.Data.TimeBetweenAttacks && playerInRange && enemyHealth.currentHealth > 0)
         {
             Attack ();
         }
@@ -64,7 +66,7 @@ public class EnemyAttack : MonoBehaviour
 
         if(playerHealth.currentHealth > 0)
         {
-            playerHealth.TakeDamage (attackDamage);
+            playerHealth.TakeDamage (enemyHealth.Data.AttackDamage);
         }
     }
 }
