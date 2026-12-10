@@ -59,10 +59,7 @@ public class EnemyHealth : MonoBehaviour
         enemyAudio.Stop();
         enemyAudio.clip = originalAudioClip;
 
-        hitParticles.Stop(
-            true,
-            ParticleSystemStopBehavior.StopEmittingAndClear
-        );
+        hitParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         hitParticles.transform.localPosition = originalParticlePosition;
         hitParticles.transform.localRotation = originalParticleRotation;
 
@@ -84,27 +81,23 @@ public class EnemyHealth : MonoBehaviour
         agent.enabled = false;
         enemyAudio.Stop();
 
-        hitParticles.Stop(
-            true,
-            ParticleSystemStopBehavior.StopEmittingAndClear
-        );
+        hitParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
     void Update()
     {
         if (isSinking)
         {
-            transform.Translate(
-                Vector3.down * data.SinkSpeed * Time.deltaTime,
-                Space.World
-            );
+            transform.Translate(Vector3.down * data.SinkSpeed * Time.deltaTime, Space.World);
         }
     }
 
     public void TakeDamage(int amount, Vector3 hitPoint)
     {
         if (isDead)
+        {
             return;
+        }
 
         enemyAudio.Play();
         currentHealth -= amount;
@@ -113,7 +106,9 @@ public class EnemyHealth : MonoBehaviour
         hitParticles.Play();
 
         if (currentHealth <= 0)
+        {
             Death();
+        }
     }
 
     void Death()
@@ -130,8 +125,11 @@ public class EnemyHealth : MonoBehaviour
 
     public void StartSinking()
     {
-        if (!isDead || isSinking)
+        if (!isDead || isSinking) 
+        {
             return;
+        }
+
 
         agent.enabled = false;
         rb.isKinematic = true;
